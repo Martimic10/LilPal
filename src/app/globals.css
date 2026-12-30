@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8ed;
+  --orange: #ff6600;
+  --ink: #25221f;
+  --muted: #81766b;
+  --line: #e8dfd2;
+  --sand: #f5ebdd;
+  --white: #ffffff;
+  --peach: #ffd8b8;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-orange: var(--orange);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-sand: var(--sand);
+  --color-peach: var(--peach);
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-nunito), "Nunito", sans-serif;
+  overflow-x: hidden;
+}
+
+section[id],
+#top {
+  scroll-margin-top: 88px;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-fredoka), "Fredoka", sans-serif;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.mac-dock {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  width: 100%;
+}
+
+.mac-dock-compact .dock-icon {
+  height: 1.85rem;
+  width: 1.85rem;
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  .mac-dock-compact .dock-icon {
+    height: 2.15rem;
+    width: 2.15rem;
+    border-radius: 9px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  border-radius: 10px;
+  background: var(--orange);
+  color: white;
+  padding: 0.5rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .skip-link {
+    border-radius: 12px;
+  }
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--orange);
+}
+
+.btn-shape {
+  border-radius: 10px;
+}
+
+@media (min-width: 768px) {
+  .btn-shape {
+    border-radius: 12px;
+  }
+}
+
+.btn-press {
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.sprite-sheet {
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes sprite-play {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(var(--frames) * var(--size) * -1px);
+  }
+}
+
+.sprite-animated {
+  animation: sprite-play var(--duration) steps(var(--frames)) infinite;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float-soft {
+  animation: float-soft 3.6s ease-in-out infinite;
+}
+
+@keyframes zzz-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.zzz {
+  animation: zzz-rise 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sprite-animated,
+  .float-soft,
+  .zzz {
+    animation: none !important;
+  }
+
+  .btn-press,
+  .btn-press:active {
+    transition: none;
+    transform: none;
+  }
+}
